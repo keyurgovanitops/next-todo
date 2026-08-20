@@ -1,8 +1,7 @@
 "use client";
 import React, { useEffect } from 'react';
 import { useState } from "react"
-import addtodo, { fetchtodo } from './servereaction';
-import { updateTodo } from './db';
+import addtodo, { deleteAction, fetchtodo, updateTodo } from './servereaction';
 
 export default function TodoForm({data}) {
   const [input,setInput] = useState("")
@@ -28,11 +27,17 @@ export default function TodoForm({data}) {
       }}/>
       <button onClick={()=>{
         if(toggle){
-          console.log("calling updatetodo", obj);
-          updateTodo(obj);
+          const updatedobj = {
+            ...obj,
+            text: input
+          }
+          console.log('sending obj', updatedobj);
+          updateTodo(updatedobj);
+          setToggle(false);
         }else{
           addtodo(input)
         }
+        setInput('');
       }}>{toggle ? 'Update todo' : 'Add Todo'}</button>
       <ul>{
         data.map((item)=>{
@@ -48,7 +53,9 @@ export default function TodoForm({data}) {
               setObj(item);
             }}
             >Edit</button>
-            <button>Delete</button>
+            <button onClick={()=>{
+              deleteAction(item.id);
+            }}>Delete</button>
             </div>
             </div>
           )

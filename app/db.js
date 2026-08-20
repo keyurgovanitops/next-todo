@@ -5,7 +5,7 @@ export default function createtodo(input){
     console.log(arr)
 }
 
-export function updateTodo(obj){
+export function updatetodo(obj){
     arr = arr.map((item)=>{
         if(obj.id == item.id){
             return {
@@ -19,5 +19,9 @@ export function updateTodo(obj){
 
 export function fatchtodo(){
     return arr;
+}
+
+export function deleteTodo(id){
+    arr = arr.filter((item)=>item.id!=id);
 }
 
